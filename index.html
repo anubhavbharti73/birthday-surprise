@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f5">
+<title>A Little Story for Your Birthday</title>
+<style>
+:root{--rose:#b85f7c;--rose2:#e9a9bd;--ink:#684957;--cream:#fffaf5;--blush:#fff0f5;--gold:#e8bd72;--lav:#e8def7}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+body{overflow:hidden}button{font:inherit;cursor:pointer;border:0}
+.scene{position:fixed;inset:0;min-height:100svh;padding:30px 20px calc(28px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(22px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility .7s;background:var(--cream)}
+.scene.active{opacity:1;visibility:visible;transform:none}
+.inner{width:min(100%,560px);margin:auto;text-align:center;position:relative;z-index:2;padding:22px 0}
+.eyebrow{font:600 10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b77b91}
+h1{font-size:clamp(39px,10vw,64px);line-height:1.03;font-weight:normal;margin:14px 0}
+h2{font-size:clamp(29px,8vw,43px);line-height:1.1;font-weight:normal;margin:12px 0 15px}
+p{font-size:17px;line-height:1.65;margin:10px auto}.muted{color:#987d87}
+.btn{background:var(--rose);color:white;border-radius:999px;padding:14px 23px;min-height:48px;box-shadow:0 8px 22px #9d526d30;transition:transform .2s}
+.btn:active{transform:scale(.96)}.btn.alt{background:#fff;color:var(--rose);border:1px solid #edc8d4;box-shadow:none}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tiny{font:12px/1.5 Arial,sans-serif;color:#a68b95;margin-top:14px}
+.progress{position:fixed;z-index:30;top:0;left:0;height:3px;width:0;background:var(--rose);transition:width .5s}
+.music{position:fixed;z-index:50;right:14px;top:14px;width:43px;height:43px;border-radius:50%;background:#ffffffdf;color:var(--rose);box-shadow:0 3px 12px #65374a20;font:17px Arial}
+.decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}.float{position:absolute;font-size:27px;opacity:.58;animation:float 5s ease-in-out infinite}
+.float:nth-child(1){top:8%;left:8%}.float:nth-child(2){top:15%;right:8%;animation-delay:1s}.float:nth-child(3){bottom:12%;left:10%;animation-delay:2s}.float:nth-child(4){bottom:9%;right:9%;animation-delay:.6s}
+@keyframes float{50%{transform:translateY(-13px) rotate(9deg)}}
+#intro{background:radial-gradient(circle at 50% 40%,#fff 0,#fff2f6 55%,#f8dce6 100%)}
+.envelope{width:230px;height:150px;margin:32px auto 27px;position:relative;background:#efb7c8;border-radius:8px;box-shadow:0 18px 35px #a55b7430}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9dce4;clip-path:polygon(0 0,50% 60%,100% 0);transform-origin:top;transition:transform .7s;z-index:3}
+.envelope:after{content:"";position:absolute;inset:0;background:#e9a9bd;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.envletter{position:absolute;z-index:2;inset:12px 15px 8px;background:#fffaf4;display:grid;place-items:center;color:var(--rose);font-size:25px;transition:transform .8s}
+.seal{position:absolute;z-index:4;left:50%;top:57%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff4f6;display:grid;place-items:center;color:var(--rose);font-size:21px}
+.envelope.open:before{transform:rotateX(180deg)}.envelope.open .envletter{transform:translateY(-75px)}
+#night{background:radial-gradient(ellipse at 50% 30%,#48416f,#17162f 72%);color:#fff}
+#night .eyebrow,#night .muted,#night .tiny{color:#d6cce9}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 15% 20%,#fff 60%,transparent),radial-gradient(1px 1px at 75% 13%,#fff 60%,transparent),radial-gradient(2px 2px at 83% 60%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 75%,#fff 60%,transparent),radial-gradient(2px 2px at 55% 42%,#fff 60%,transparent);background-size:220px 200px;opacity:.8}
+#morning{background:radial-gradient(ellipse at 50% 25%,#fff2ce,#f6c4d4 48%,#fff4f6 100%)}
+.stage{height:260px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px auto 0}
+.teddy{width:210px;height:225px;position:relative;animation:bob 2.5s ease-in-out infinite;filter:drop-shadow(0 12px 8px #73434b22)}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.teddy .ear{position:absolute;width:58px;height:58px;border-radius:50%;background:#b9825c;top:5px;z-index:1}.teddy .ear:after{content:"";position:absolute;inset:13px;background:#e8b7a5;border-radius:50%}
+.teddy .ear.l{left:28px}.teddy .ear.r{right:28px}
+.teddy .head{position:absolute;width:145px;height:135px;background:#c9956d;border-radius:48%;top:22px;left:33px;z-index:2}
+.teddy .body{position:absolute;width:122px;height:104px;background:#b9825c;border-radius:48% 48% 40% 40%;bottom:0;left:44px}
+.teddy .muzzle{position:absolute;width:52px;height:38px;background:#f1d5bd;border-radius:50%;left:46px;top:76px}
+.teddy .nose{position:absolute;width:14px;height:10px;background:#543735;border-radius:50%;left:65px;top:78px;z-index:3}
+.teddy .eye{position:absolute;width:7px;height:9px;background:#49302d;border-radius:50%;top:60px}.teddy .eye.l{left:40px}.teddy .eye.r{right:40px}
+.teddy .cheek{position:absolute;width:18px;height:10px;background:#e8a3a5;border-radius:50%;top:85px;opacity:.75}.teddy .cheek.l{left:20px}.teddy .cheek.r{right:20px}
+.teddy .bow{position:absolute;z-index:4;top:16px;left:91px;font-size:29px}
+.teddy .arm{position:absolute;z-index:3;width:43px;height:65px;border-radius:50%;background:#c9956d;top:116px;transform-origin:top center}
+.teddy .arm.l{left:22px;transform:rotate(30deg)}.teddy .arm.r{right:20px;transform:rotate(-32deg)}
+.teddy.wave .arm.r{animation:wave .45s ease-in-out 5}
+@keyframes wave{50%{transform:rotate(-115deg)}}
+.teddy .gift{position:absolute;z-index:5;bottom:18px;left:78px;font-size:42px;animation:giftpop 1.8s infinite}
+@keyframes giftpop{50%{transform:translateY(-7px) rotate(5deg)}}
+#gift{background:linear-gradient(160deg,#fff8f1,#fce5ec)}
+.giftbox{font-size:105px;display:inline-block;filter:drop-shadow(0 12px 12px #8a4b5b22);animation:giftpop 1.6s infinite;cursor:pointer}
+.giftbox.open{animation:giftOpen .8s forwards}
+@keyframes giftOpen{40%{transform:rotate(-12deg) scale(1.15)}100%{transform:rotate(8deg) scale(.1);opacity:0}}
+#cake{background:radial-gradient(circle at 50% 30%,#fff,#fff1f5 75%)}
+.cake-stage{margin:28px auto 14px;width:290px;height:225px;position:relative}
+.plate{position:absolute;bottom:0;left:10px;width:270px;height:17px;border-radius:50%;background:#ead8e0}
+.cakebody{position:absolute;bottom:12px;left:35px;width:220px;height:95px;background:linear-gradient(#f8c5d2 0 24%,#fff1df 24%);border-radius:14px 14px 24px 24px;box-shadow:0 11px 0 #d98da6,0 19px 24px #7e405022;overflow:hidden;transition:transform .8s,clip-path .8s}
+.cakebody:before{content:"";position:absolute;top:0;left:0;right:0;height:26px;background:#fff5f1;border-radius:50%;box-shadow:0 7px 0 #e7a9ba}
+.cakebody:after{content:"✿　♡　✿　♡　✿";position:absolute;top:39px;left:14px;color:#d77d9a;font-size:18px;white-space:nowrap}
+.candles{position:absolute;bottom:105px;left:0;right:0;display:flex;justify-content:center;gap:17px;z-index:2}
+.candle{width:11px;height:55px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 7px,#e89bb1 7px 13px);position:relative}
+.flame{position:absolute;left:1px;top:-19px;width:9px;height:16px;background:radial-gradient(ellipse at 50% 70%,#fff4a5 0 25%,#ff9b43 65%,transparent 70%);border-radius:50%;animation:flicker .45s infinite alternate;transform-origin:bottom}
+.flame.out{display:none}@keyframes flicker{to{transform:rotate(7deg) scale(.86)}}
+.cake-stage.cut .cakebody{transform:rotate(-5deg) translateX(-7px);clip-path:polygon(0 0,100% 0,100% 100%,57% 100%,48% 54%,39% 100%,0 100%)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px auto;max-width:450px}
+.polaroid{background:white;padding:8px 8px 27px;box-shadow:0 8px 22px #7045571a;transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(2deg);margin-top:15px}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f7e6ec}
+.polaroid span{display:block;font:12px Arial,sans-serif;color:#9a6c7d;padding-top:8px}
+.photo-note{font:12px/1.5 Arial,sans-serif;color:#a68b95}
+.letter{position:relative;text-align:left;padding:29px 25px;background:linear-gradient(135deg,#fffdf9,#fff7f0);border:1px solid #f0dfd5;box-shadow:0 20px 55px #75485a18}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #edd9d0;pointer-events:none}
+.letter p{font-size:16px;position:relative;opacity:0;transform:translateY(10px);animation:write .7s forwards}
+.letter p:nth-child(1){animation-delay:.2s}.letter p:nth-child(2){animation-delay:.6s}.letter p:nth-child(3){animation-delay:1s}.letter p:nth-child(4){animation-delay:1.4s}.letter p:nth-child(5){animation-delay:1.8s}.letter p:nth-child(6){animation-delay:2.2s}
+@keyframes write{to{opacity:1;transform:none}}
+.signature{font-style:italic;color:#a65e78;font-size:22px}
+#final{background:radial-gradient(circle at 50% 35%,#fff,#fff0f5 65%,#f8dce6)}
+.confetti{position:fixed;z-index:60;top:-20px;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="Toggle music">♫</button>
+
+<section class="scene active" id="intro">
+ <div class="decor"><i class="float">🌷</i><i class="float">✿</i><i class="float">🌸</i><i class="float">♡</i></div>
+ <div class="inner"><div class="eyebrow">A tiny story, made just for you</div>
+  <div class="envelope" id="envelope"><div class="envletter">A little note ♡</div><div class="seal">♥</div></div>
+  <h1>For you, <span data-her>Beautiful</span>.</h1><p class="muted">I have a small birthday story for you.<br>Ready to step inside?</p>
+  <button class="btn" onclick="beginStory()">I'm ready ♡</button><div class="tiny">Tap the music note if you'd like a gentle tune.</div>
+ </div>
+</section>
+
+<section class="scene" id="night">
+ <div class="stars"></div><div class="inner"><div class="eyebrow">Chapter one · The room</div><h2>Something is missing…</h2><p class="muted">A birthday deserves a little sparkle. Shall we turn on the lights?</p><div style="font-size:76px;margin:28px">🌙</div>
+ <button class="btn" onclick="lightsUp()">Let there be light ✨</button></div>
+</section>
+
+<section class="scene" id="bear">
+ <div class="inner"><div class="eyebrow">Chapter two · A special delivery</div>
+  <div class="stage"><div class="teddy" id="teddy">
+   <div class="ear l"></div><div class="ear r"></div><div class="body"></div><div class="arm l"></div><div class="arm r"></div>
+   <div class="head"><div class="eye l"></div><div class="eye r"></div><div class="cheek l"></div><div class="cheek r"></div><div class="muzzle"></div><div class="nose"></div></div>
+   <div class="bow">🎀</div><div class="gift">🎁</div>
+  </div></div>
+  <h2>Your tiny birthday messenger!</h2><p class="muted">This little bear has travelled a long way to bring you something.</p>
+  <div class="actions"><button class="btn" onclick="bearWave()">Ask him to wave 👋</button><button class="btn alt" onclick="go('gift')">See the gift</button></div>
+ </div>
+</section>
+
+<section class="scene" id="gift">
+ <div class="inner"><div class="eyebrow">Chapter three · A present</div><h2>A little something for you</h2><p class="muted">The bear says this one is only for you. Tap the gift to open it.</p>
+  <div class="giftbox" id="giftbox" onclick="openGift()">🎁</div><p id="giftMessage" class="signature">What's inside? ♡</p>
+  <button class="btn hidden" id="giftNext" onclick="go('cake')">Now, the cake! 🎂</button>
+ </div>
+</section>
+
+<section class="scene" id="cake">
+ <div class="inner"><div class="eyebrow">Chapter four · Make a wish</div><h2>A cake with five little wishes</h2><p class="muted">Close your eyes for a second. Think of something you wish for, then tap each candle to blow it out.</p>
+  <div class="cake-stage" id="cakeStage"><div class="candles" id="candles">
+   <div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div>
+  </div><div class="cakebody"></div><div class="plate"></div></div>
+  <p class="tiny" id="candleStatus">Five little wishes are glowing.</p>
+  <div class="actions"><button class="btn" id="blowBtn" onclick="blowCandle()">Blow out a candle ✨</button><button class="btn alt" onclick="resetCake()">Relight</button></div>
+  <div class="actions hidden" id="cutBtn"><button class="btn" onclick="cutCake()">Cut the cake! 🍰</button></div>
+ </div>
+</section>
+
+<section class="scene" id="memories">
+ <div class="inner"><div class="eyebrow">Chapter five · The keepsake wall</div><h2>Little moments, lovely memories</h2>
+  <p class="muted">Add up to four photos that you'd love to include in her birthday story.</p>
+  <div class="gallery" id="gallery">
+   <div class="polaroid"><img src="photo1.jpg" alt="Memory one" onerror="this.style.opacity='.25'"><span>A little moment ♡</span></div>
+   <div class="polaroid"><img src="photo2.jpg" alt="Memory two" onerror="this.style.opacity='.25'"><span>A happy day</span></div>
+   <div class="polaroid"><img src="photo3.jpg" alt="Memory three" onerror="this.style.opacity='.25'"><span>One to remember</span></div>
+   <div class="polaroid"><img src="photo4.jpg" alt="Memory four" onerror="this.style.opacity='.25'"><span>More to come</span></div>
+  </div>
+  <div class="photo-note">Replace photo1.jpg … photo4.jpg with your own images in the website folder.</div>
+  <button class="btn" onclick="go('letter')">Read my note ♡</button>
+ </div>
+</section>
+
+<section class="scene" id="letter">
+ <div class="inner"><div class="eyebrow">Chapter six · A note from me</div><h2>Some things are better said softly.</h2>
+  <div class="letter">
+   <p class="signature">Dear <span data-her>Beautiful</span>,</p>
+   <p>Happy birthday! I hope today brings you the kind of happiness that stays long after the candles are gone.</p>
+   <p>I'm genuinely glad our paths crossed. Getting to know you has been something lovely, and I hope we get to share many more laughs, little adventures and ordinary moments that become favourite memories.</p>
+   <p>I don't want to rush what is still unfolding. I'd rather let it grow naturally, one conversation and one smile at a time. But I do want you to know that you are appreciated, and I'm wishing you all the good things this world has to offer.</p>
+   <p>May this new chapter be gentle with your heart, generous with opportunities and full of reasons to feel proud of yourself.</p>
+   <p>Have the most beautiful birthday. Keep being wonderfully you. ♡</p>
+   <p class="signature">With a smile,<br><span id="sender">Someone who thinks you're pretty wonderful</span></p>
+  </div>
+  <button class="btn" style="margin-top:22px" onclick="go('final');confetti()">One last little wish 🎉</button>
+ </div>
+</section>
+
+<section class="scene" id="final">
+ <div class="decor"><i class="float">💗</i><i class="float">🎈</i><i class="float">🌸</i><i class="float">✨</i></div>
+ <div class="inner"><div class="eyebrow">The end of this little story</div><h1>Keep shining,<br><span data-her>Beautiful</span> ✨</h1>
+  <p class="muted">Here's to a year of becoming, blooming, laughing freely and finding beautiful reasons to smile.</p>
+  <div style="font-size:78px;margin:22px">💐</div><h2>Happy Birthday!</h2><p class="signature">Made just for you ♡</p>
+  <button class="btn" onclick="go('intro')">Read the story again ↻</button><div class="tiny">A little page, made with a lot of care.</div>
+ </div>
+</section>
+
+<script>
+// PERSONALIZE BEFORE SHARING
+const HER_NAME = "Her Name";
+const YOUR_NAME = "Your Name";
+document.querySelectorAll("[data-her]").forEach(e=>e.textContent=HER_NAME==="Her Name"?"Beautiful":HER_NAME);
+document.getElementById("sender").textContent=YOUR_NAME==="Your Name"?"Someone who thinks you're pretty wonderful":YOUR_NAME;
+
+const ids=["intro","night","bear","gift","cake","memories","letter","final"];
+function go(id){
+ ids.forEach(s=>document.getElementById(s).classList.toggle("active",s===id));
+ document.getElementById("progress").style.width=(ids.indexOf(id)/(ids.length-1)*100)+"%";
+}
+function beginStory(){document.getElementById("envelope").classList.add("open");setTimeout(()=>go("night"),850)}
+function lightsUp(){go("bear")}
+function bearWave(){const b=document.getElementById("teddy");b.classList.remove("wave");void b.offsetWidth;b.classList.add("wave")}
+function openGift(){
+ const box=document.getElementById("giftbox");if(box.classList.contains("open"))return;
+ box.classList.add("open");document.getElementById("giftMessage").textContent="A pocketful of wishes, smiles and lovely days ahead. 💗";
+ setTimeout(()=>{box.textContent="💐";box.classList.remove("open");document.getElementById("giftNext").classList.remove("hidden");confetti()},700)
+}
+let blown=0;
+function blowCandle(){
+ const flames=[...document.querySelectorAll(".flame")];if(blown>=flames.length)return;
+ flames[blown++].classList.add("out");let left=flames.length-blown;
+ document.getElementById("candleStatus").textContent=left?`${left} little ${left===1?"wish is":"wishes are"} still glowing.`:"All five candles are out. May your wish find its way! ✨";
+ if(!left){document.getElementById("blowBtn").classList.add("hidden");document.getElementById("cutBtn").classList.remove("hidden");confetti()}
+}
+function resetCake(){blown=0;document.querySelectorAll(".flame").forEach(f=>f.classList.remove("out"));document.getElementById("blowBtn").classList.remove("hidden");document.getElementById("cutBtn").classList.add("hidden");document.getElementById("cakeStage").classList.remove("cut");document.getElementById("candleStatus").textContent="Five little wishes are glowing."}
+function cutCake(){document.getElementById("cakeStage").classList.add("cut");confetti();setTimeout(()=>go("memories"),1300)}
+function confetti(){const chars=["✦","♥","✿","•","♡"];for(let i=0;i<65;i++){const e=document.createElement("i");e.className="confetti";e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+"vw";e.style.color=["#d47d9a","#e8bd72","#a995d5","#e99caa"][i%4];e.style.fontSize=(10+Math.random()*14)+"px";e.style.animationDuration=(2.5+Math.random()*2)+"s";document.body.append(e);setTimeout(()=>e.remove(),5000)}}
+
+// Gentle original melody created in-browser. Tap the music button to start/stop.
+let ctx=null,musicTimer=null,musicOn=false,idx=0;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+function note(){if(!musicOn||!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=melody[idx++%melody.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.045,ctx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.52);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.55)}
+async function toggleMusic(){try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")await ctx.resume();musicOn=!musicOn;document.getElementById("musicBtn").textContent=musicOn?"♫ On":"♫";if(musicOn){note();musicTimer=setInterval(note,580)}else clearInterval(musicTimer)}catch(e){alert("Music isn't available in this browser, but the birthday story still works!")}}
+</script>
+</body>
+</html>
